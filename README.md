@@ -92,6 +92,33 @@ a chat, then ask your question.
 
 More starter prompts: [prompts.md](skills/alert-tune-up/prompts.md).
 
+## What the Domotz server's tools can do
+
+The plugin connects your assistant to the Domotz MCP server. Its tools act in your own Domotz
+account, signed in as you and limited to your permissions. Most of them only read. The others
+can:
+
+- **Delete.** Permanently delete devices, alert rules, contacts, tags, device profiles, custom
+  drivers and organizations; this cannot be undone. Remove routed networks, External Hosts and
+  IP scan rules, unbind alert rules, and unlink a collector from an organization, a ticketing
+  board or a documentation tool.
+- **Send.** Send feedback to Domotz when a tool is missing or returns incomplete results. Create
+  or change alert rules and ticketing links, which decide who receives alert emails, push
+  notifications, webhooks and help-desk tickets.
+- **Change access.** Open a temporary remote connection (60 minutes at most) to a device behind a
+  collector: the link it returns lets whoever holds it reach that device. Save device logins and
+  SNMP credentials so Domotz can reach a device, or create a one-time page where you type a login.
+- **Act on devices.** Reboot, turn off or power-cycle a device or a PDU outlet, and run driver
+  code on a device, which can write a saved configuration back to it.
+- **Change settings.** Create and edit alert rules, contacts, tags, organizations, device
+  profiles, drivers, collector and device settings and which devices are monitored; move a
+  collector to another organization; resolve and snooze alerts.
+
+The tools cannot make payments, change the subscription or billing, publish anything, or add or
+remove users and their permissions. Your assistant shows each tool call and may ask you to allow
+it. The playbooks and know-how skills in this plugin ask before any change and never delete
+devices, rules, networks or hosts.
+
 ## What data it uses and sends
 
 - The playbooks read and change data only in **your own Domotz account**, through the Domotz MCP

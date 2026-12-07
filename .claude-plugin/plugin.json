@@ -1,15 +1,15 @@
 {
   "name": "domotz",
   "displayName": "Domotz",
-  "version": "4.0.2",
-  "description": "The Domotz plugin for MSPs and IT teams. It connects your AI assistant to Domotz network monitoring, so it can work across your clients' sites with device inventory and status, uptime, alerts and alert rules, network topology, configuration backups and the account's activity log. Ready-made playbooks turn that data into network-operations work, and built-in Domotz know-how answers how-to questions on alerting, discovery, collectors, accounts, security and pricing. It explains what it finds and changes nothing until you approve.",
+  "version": "4.0.3",
+  "description": "The Domotz plugin for MSPs and IT teams. It connects your AI assistant to Domotz network monitoring, so it can work across your clients' sites with device inventory and status, uptime, alerts and alert rules, network topology, configuration backups and the account's activity log. Ready-made playbooks turn that data into network-operations work, and built-in Domotz know-how answers how-to questions on alerting, discovery, collectors, accounts, security and pricing. It explains what it finds and changes nothing until you approve. Besides reading, the Domotz server's tools can delete devices, rules and other account items, send feedback to Domotz, open remote connections to devices, save device logins and reboot or power-cycle devices: the README lists what they can do.",
   "author": {
     "name": "Domotz",
     "url": "https://www.domotz.com"
   },
   "homepage": "https://github.com/domotz/domotz-plugin",
   "repository": "https://github.com/domotz/domotz-plugin",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/domotz/domotz-plugin#readme",
   "supportUrl": "https://help.domotz.com/",
   "privacyPolicyUrl": "https://www.domotz.com/product-privacy-policy.php",
