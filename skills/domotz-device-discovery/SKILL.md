@@ -1,6 +1,6 @@
 ---
 name: domotz-device-discovery
-description: "Domotz discovery and identification know-how. Use before any other tool when devices are missing (another VLAN, subnet, VPN or External Host), a device has a generic or wrong type, or the user asks about the network map, a switch with no ports or links, which ports to open, SNMP, WinRM, SSH, ONVIF or iDRAC credentials, the switch port of a device, adding or excluding devices, or configuration backups."
+description: "Domotz discovery and identification know-how. Read it before calling the Domotz tools when devices are missing (another VLAN, subnet, VPN or External Host), a device has a generic or wrong type, or the user asks about the network map, a switch with no ports or links, which ports to open, SNMP, WinRM, SSH, ONVIF or iDRAC credentials, the switch port of a device, adding or excluding devices, or configuration backups."
 ---
 # Get every device discovered and fully identified
 
@@ -15,7 +15,7 @@ description: "Domotz discovery and identification know-how. Use before any other
   - `update_collector_settings` (`broadcast_discovery` is the "Auto Discovery" switch);
   - `update_device_metadata` (name, importance, tags, and the type with `type_id` from `list_device_types`; read the current `type.id` with `device_inventory` first: setting it back is the undo, and 0 restores the detected type), `update_device_monitoring_state`.
 - Credentials never go through the chat, and never as a tool argument: a password, community or key written here reaches your AI provider. Open the credentials form instead (`get_snmp_credentials_form`; `get_device_credentials_form`, after `get_device_credentials` for the device's `devicePurposes`; or `get_driver_credentials_form` for a driver): the user types them into the form and you never see them. If the form doesn't appear in this chat, `get_credentials_link` gives a one-time page (15 minutes) for a device or driver login; for SNMP, give the path in the Domotz app. The Collector's default SNMP credentials are set only in the app.
-- When the user asks you to make a change, use the tool, with approval. When they ask where to click, give the path in the Domotz app.
+- When the user asks you to make a change, use the tool, with approval. The request itself is not the approval: first state the exact change and its undo, then wait for a yes. For a new subnet, first settle what it is: a VLAN on the site needs an interface on the Collector host, never a routed network; only a subnet behind a router or VPN is a routed network. When they ask where to click, give the path in the Domotz app.
 
 ## Why devices are missing: decide first
 

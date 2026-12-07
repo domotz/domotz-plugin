@@ -1,6 +1,6 @@
 ---
 name: domotz-alerting
-description: "Domotz alerting know-how. Use before any other tool when the user wants to be alerted (including when the internet or ISP goes down), change who gets notified, snooze or quiet alerts, or asks why an alert, push or PSA ticket did not arrive. Covers Alert Rules and Shared Alerts, contact channels (email, push, Teams, Slack, webhooks), Collector alerts, PSA ticketing (ConnectWise, Autotask, HaloPSA and others) and IT Glue sync."
+description: "Domotz alerting know-how. Read it before calling the Domotz tools when the user wants to be alerted (including when the internet or ISP goes down), change who gets notified, snooze or quiet alerts, or asks why an alert, push or PSA ticket did not arrive. Covers Alert Rules and Shared Alerts, contact channels (email, push, Teams, Slack, webhooks), Collector alerts, PSA ticketing (ConnectWise, Autotask, HaloPSA and others) and IT Glue sync."
 ---
 # Alerts and notifications
 

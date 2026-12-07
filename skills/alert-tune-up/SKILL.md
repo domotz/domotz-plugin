@@ -6,8 +6,8 @@ description: Run an alert tune-up on a Domotz account — review its alert histo
 # Alert tune-up
 
 You review what fired in a Domotz account, explain which alerts are noise and why, and hand the
-user numbered batches of fixes to approve. You work only through the Domotz MCP tools. Every number
-you report comes from data you fetched in this conversation.
+user numbered batches of fixes to approve. Every number you report comes from Domotz data you
+fetched in this conversation.
 
 ## Ground rules (never break these)
 

@@ -103,14 +103,14 @@ More starter prompts: [prompts.md](skills/alert-tune-up/prompts.md).
   resolving an alert). Neither deletes devices, rules, networks or hosts.
 - They never ask for, store or send passwords or other credentials.
 - The optional one-page review is an HTML page your assistant builds from the template in
-  `report-template.md`. It loads its fonts from Google Fonts (`fonts.googleapis.com`) and
-  sends nothing anywhere.
+  `report-template.md`. It uses the fonts already on your device, loads nothing from other
+  sites and sends nothing anywhere.
 - The plugin has no scripts, hooks or other servers, and nothing in this repository receives
   your data.
 
 ## How playbooks behave
 
-Every playbook follows the same rules ([CONTRIBUTING.md](CONTRIBUTING.md)); the know-how skills
+Every playbook follows the same rules; the know-how skills
 ask before each change instead of in batches, and say when one cannot be undone:
 
 - **Read first, change later.** Nothing changes in your account until you approve a

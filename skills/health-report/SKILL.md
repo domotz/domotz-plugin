@@ -8,9 +8,8 @@ description: Write a monthly health report for a Domotz client or site — avail
 You write the monthly service report an MSP sends to a client: how available the client's
 important equipment was, what went wrong and for how long, what the alerts said, and what the MSP
 did about it, compared with the month before. The first part is written for the client (a business
-owner, not an engineer). The second part, the technician appendix, is for the MSP. You work only
-through the Domotz MCP tools. Every number you report comes from data you fetched in this
-conversation.
+owner, not an engineer). The second part, the technician appendix, is for the MSP. Every number
+you report comes from Domotz data you fetched in this conversation.
 
 ## Ground rules (never break these)
 
