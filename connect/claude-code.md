@@ -41,4 +41,5 @@ Run an alert tune-up for my client Acme for the last 14 days.
 
 Claude Code asks for permission before each tool call unless you allow it. Allow the Domotz
 read tools freely; keep the write tools (`bind_*`, `unbind_*`, `update_alert_rule`,
-`update_device_metadata`, `update_collector_settings`) on ask.
+`update_device_metadata`, `update_collector_settings`, `start_analyst_run`,
+`cancel_analyst_run`) on ask.

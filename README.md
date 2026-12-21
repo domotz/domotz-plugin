@@ -29,6 +29,7 @@ the AI assistant inside the Domotz app, and work with or without a playbook.
 |---|---|---|
 | [Alerting](skills/domotz-alerting/) | Alert rules, contact channels (Teams, Slack, webhooks), alerts when the internet goes down, snoozing, PSA tickets and IT Glue sync, and why an alert or ticket didn't arrive | Create, update, bind and unbind rules, snooze a collector, map PSA and documentation customers (each after you approve) |
 | [Device discovery](skills/domotz-device-discovery/) | Missing devices (VLANs, subnets, VPNs, cloud), wrong device types, credentials and ports, the network map, configuration backups | Add routed networks and External Hosts, scan settings, device types, importance and monitoring (each after you approve) |
+| [Device troubleshooting](skills/device-troubleshooting/) | What is wrong with one device: slow, down, restarting, crashing, disk or hardware errors, or a check of its health or security. Starts from the Domotz data and, when that is not enough, proposes a Domotz AI analyst, a read-only diagnosis inside the device | None on the device. Starts an analyst run, which counts against your monthly allowance (each after you approve) |
 | [Collector setup](skills/domotz-collector-setup/) | Installing, sizing, activating, troubleshooting, updating, moving and removing collectors | Collector name, location and settings (after you approve) |
 | [Account management](skills/domotz-account-management/) | Users and Access Sets, 2FA and SSO, billing and subscription, API keys, connecting AI clients through MCP | None |
 | [Contact Domotz](skills/domotz-contact-support/) | When and how to reach Domotz support or sales, with a message ready to send | None |
@@ -90,33 +91,54 @@ a chat, then ask your question.
 
 > Run an alert tune-up for my client Acme for the last 14 days.
 
-More starter prompts: [prompts.md](skills/alert-tune-up/prompts.md).
+> I just installed a collector at Acme HQ. Run a site check-up.
+
+> Write the monthly health report for Acme Dental.
+
+> The file server at Acme HQ is slow. What is wrong with it?
+
+More starter prompts for the [alert tune-up](skills/alert-tune-up/prompts.md), the
+[site check-up](skills/site-check-up/prompts.md) and the
+[health report](skills/health-report/prompts.md).
 
 ## What the Domotz server's tools can do
 
 The plugin connects your assistant to the Domotz MCP server. Its tools act in your own Domotz
-account, signed in as you and limited to your permissions. Most of them only read. The others
-can:
+account, signed in as you and limited to your permissions. Most of them only read Domotz data.
+The others can:
 
 - **Delete.** Permanently delete devices, alert rules, contacts, tags, device profiles, custom
   drivers and organizations; this cannot be undone. Remove routed networks, External Hosts and
   IP scan rules, unbind alert rules, and unlink a collector from an organization, a ticketing
   board or a documentation tool.
-- **Send.** Send feedback to Domotz when a tool is missing or returns incomplete results. Create
-  or change alert rules and ticketing links, which decide who receives alert emails, push
-  notifications, webhooks and help-desk tickets.
+- **Send.** Open a support ticket with Domotz in your name, in two steps: the first only returns
+  a preview for you to check, the second sends it, and Domotz support answers you by email. Send
+  feedback to Domotz when a tool is missing or returns incomplete results. Create or change alert
+  rules and ticketing links, which decide who receives alert emails, push notifications, webhooks
+  and help-desk tickets.
 - **Change access.** Open a temporary remote connection (60 minutes at most) to a device behind a
   collector: the link it returns lets whoever holds it reach that device. Save device logins and
   SNMP credentials so Domotz can reach a device, or create a one-time page where you type a login.
+  A support ticket can also give the Domotz Support Team access to the collectors you choose;
+  your assistant is told to set this only from your own answer.
 - **Act on devices.** Reboot, turn off or power-cycle a device or a PDU outlet, and run driver
   code on a device, which can write a saved configuration back to it.
+- **Read inside devices.** Run fixed read-only checks on a device through its collector, with the
+  logins stored in Domotz: preset status commands on Linux and macOS (disk, memory, network,
+  services), the last lines of log and system files, preset PowerShell `Get` queries on Windows,
+  and health, hardware and security reviews of hosts and network devices. Your assistant cannot
+  send commands of its own, files that hold keys or passwords are refused, and secrets in the
+  output are masked.
+- **Run AI analysts.** Where available, start a Domotz AI analyst on a device: it reads inside the
+  device with the logins stored in Domotz, changes nothing on it, and writes a report. Each run
+  counts against the account's monthly allowance.
 - **Change settings.** Create and edit alert rules, contacts, tags, organizations, device
-  profiles, drivers, collector and device settings and which devices are monitored; move a
-  collector to another organization; resolve and snooze alerts.
+  profiles, drivers, collector and device settings, how often a driver runs and which devices are
+  monitored; move a collector to another organization; resolve and snooze alerts.
 
 The tools cannot make payments, change the subscription or billing, publish anything, or add or
-remove users and their permissions. Your assistant shows each tool call and may ask you to allow
-it. The playbooks and know-how skills in this plugin ask before any change and never delete
+remove users and their permissions; a support ticket can only ask Domotz staff for a billing or
+account change. Your assistant shows each tool call and may ask you to allow it. The playbooks and know-how skills in this plugin ask before any change and never delete
 devices, rules, networks or hosts.
 
 ## What data it uses and sends
@@ -128,7 +150,14 @@ devices, rules, networks or hosts.
 - Changes happen only after you approve them. Playbooks propose numbered batches of reversible
   changes; the know-how skills ask before each change and say when one cannot be undone (such as
   resolving an alert). Neither deletes devices, rules, networks or hosts.
-- They never ask for, store or send passwords or other credentials.
+- A Domotz AI analyst, when you approve a run, is processed by Domotz, not by your assistant: what
+  it reads on the device goes to an AI model that Domotz uses through Amazon Bedrock, in AWS US
+  Regions. Your assistant then reads the finished report.
+- A support ticket goes to Domotz support with what your assistant wrote in it, including its
+  findings from other tools; Domotz adds the account, collector and device details.
+- What the read-only checks return from inside a device is read by your assistant, like the rest
+  of your Domotz data.
+- The playbooks and know-how skills never ask for, store or send passwords or other credentials.
 - The optional one-page review is an HTML page your assistant builds from the template in
   `report-template.md`. It uses the fonts already on your device, loads nothing from other
   sites and sends nothing anywhere.
